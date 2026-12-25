@@ -4,7 +4,7 @@
 
 <div align="center">
 
-# Hi, I’m [YOUR NAME] 👋
+# Hi, I’m Cams 👋
 
 ### AI Video Editor & Creative Content Creator
 
