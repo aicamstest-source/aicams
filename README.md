@@ -1,123 +1,93 @@
-<!-- BANNER: Upload banner.png to this repository, then remove the arrows around the next line.
-<img src="banner.png" alt="AI video editing portfolio banner" width="100%">
--->
+// ===== EDIT YOUR PROJECTS HERE =====
+// cat: "ads", "vsl" or "story". image and video are optional file names, e.g. "ad1.jpg"
+const projects = [
+  { cat: "ads",   icon: "🛍️", title: "[Product ad title]", desc: "[Goal, audience and your role]", tools: "[Tools]", image: "", video: "" },
+  { cat: "vsl",   icon: "🗣️", title: "[VSL project title]", desc: "[Goal, audience and your role]", tools: "[Tools]", image: "", video: "" },
+  { cat: "story", icon: "✨", title: "[Story project title]", desc: "[Premise and your role]", tools: "[Tools]", image: "", video: "" }
+];
 
-<div align="center">
+const $ = id => document.getElementById(id);
+let current = 0;
 
-# Hi, I’m Cams 👋
+function thumb(p) {
+  const box = document.createElement("div");
+  box.className = "thumb";
+  if (p.image) {
+    const img = new Image();
+    img.src = p.image;
+    img.alt = p.title;
+    box.append(img);
+  } else box.textContent = p.icon;
+  return box;
+}
 
-### AI Video Editor & Creative Content Creator
+projects.forEach((p, i) => {
+  const card = document.createElement("button");
+  card.className = "card";
+  const title = document.createElement("h3");
+  title.textContent = p.title;
+  card.append(thumb(p), title);
+  card.onclick = () => { show(i); $("popup").showModal(); };
+  // 3D tilt that follows the mouse
+  card.onpointermove = e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(700px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+  };
+  card.onpointerleave = () => card.style.transform = "";
+  document.querySelector(`[data-cat="${p.cat}"]`).append(card);
+});
 
-**Creating AI-assisted videos with the customer in mind.**
+function show(i) {
+  current = (i + projects.length) % projects.length;
+  const p = projects[current];
+  let media = thumb(p);
+  if (p.video) {
+    media = document.createElement("video");
+    media.src = p.video;
+    media.controls = true;
+    media.playsInline = true;
+    if (p.image) media.poster = p.image;
+  }
+  $("media").replaceChildren(media);
+  $("title").textContent = p.title;
+  $("desc").textContent = p.desc;
+  $("used").textContent = p.tools;
+}
 
-[Featured Work](#-featured-work) • [Projects](#-projects) • [Contact](#-lets-work-together)
+$("prev").onclick = () => show(current - 1);
+$("next").onclick = () => show(current + 1);
+$("close").onclick = () => $("popup").close();
+$("popup").onclose = () => $("media").replaceChildren(); // stops the video
+$("popup").onclick = e => { if (e.target === $("popup")) $("popup").close(); };
 
-</div>
+// Mascot reactions
+const lines = ["Hi there! 👋", "Lights, camera, create!", "That tickles!", "Go peek at the projects!"];
+let n = 0;
+$("mascot").onclick = () => {
+  $("bubble").textContent = lines[n++ % lines.length];
+  $("mascot").classList.remove("happy");
+  void $("mascot").offsetWidth; // restarts the jump
+  $("mascot").classList.add("happy");
+};
+$("mascot").onanimationend = () => $("mascot").classList.remove("happy");
 
----
+// Eyes follow the pointer
+document.addEventListener("pointermove", e => {
+  document.querySelectorAll(".eye i").forEach(eye => {
+    const r = eye.parentElement.getBoundingClientRect();
+    const a = Math.atan2(e.clientY - r.y - r.height / 2, e.clientX - r.x - r.width / 2);
+    eye.style.transform = `translate(${Math.cos(a) * 6}px, ${Math.sin(a) * 6}px)`;
+  });
+});
 
-## 👤 About Me
-
-My background is in customer service, with **5 years in American Express credit card customer service** and **6 years in Verizon customer service**.
-
-I’m now developing my skills as an AI Video Editor. My goal is to bring a customer-focused mindset to product ads, talking-head videos and short-form content.
-
-**Open to:** AI video editing and creative content opportunities.
-
----
-
-## 🎬 Featured Work
-
-**[PROJECT TITLE]**
-
-[DRAG AND DROP YOUR BEST VIDEO HERE]
-
-[ONE SENTENCE: What is this video, and what was it made to do?]
-
----
-
-## 📂 Projects
-
-### 🛍️ Product Advertisement: [PROJECT TITLE]
-
-[ADD VIDEO OR LINK]
-
-- **Type:** [Client work / Personal concept project]
-- **Goal:** [What should the viewer learn or do?]
-- **My role:** [What you did]
-- **Tools:** [Tools used]
-
-### 🗣️ VSL Talking-Head Video: [PROJECT TITLE]
-
-[ADD VIDEO OR LINK]
-
-- **Type:** [Client work / Personal concept project]
-- **Goal:** [What should the viewer learn or do?]
-- **My role:** [What you did]
-- **Tools:** [Tools used]
-
-### 📱 Short-Form Video: [PROJECT TITLE]
-
-[ADD VIDEO OR LINK]
-
-- **Type:** [Client work / Personal concept project]
-- **Goal:** [What should the viewer learn or do?]
-- **My role:** [What you did]
-- **Tools:** [Tools used]
-
----
-
-## ✨ What I Create
-
-| 🎥 Video | 🖼️ Visuals | 📣 Marketing Content |
-|:---:|:---:|:---:|
-| AI-generated videos | AI image generation | Product advertisements |
-| Short-form editing | | VSL talking-head videos |
-
----
-
-## 🛠️ Tools
-
-![CapCut](https://img.shields.io/badge/CapCut-222222?style=for-the-badge)
-![ElevenLabs](https://img.shields.io/badge/ElevenLabs-222222?style=for-the-badge)
-![Google Flow](https://img.shields.io/badge/Google_Flow-222222?style=for-the-badge)
-
----
-
-## 💼 Professional Experience
-
-### American Express: Credit Card Customer Service
-**5 years** · [START YEAR] to [END YEAR]
-
-### Verizon: Customer Service
-**6 years** · [START YEAR] to [END YEAR]
-
-### Strengths I Bring to Creative Work
-
-- 👂 Listening to understand what people need
-- 💬 Communicating clearly
-- 🧩 Solving problems with patience
-
----
-
-## 🔗 Portfolio
-
-- **Video portfolio:** [ADD LINK]
-- **YouTube:** [ADD LINK]
-- **TikTok or Instagram:** [ADD LINK]
-
----
-
-## 📬 Let’s Work Together
-
-Have a product, message or idea you’d like to turn into a video? Let’s talk.
-
-- **Email:** [YOUR PROFESSIONAL EMAIL]
-- **LinkedIn:** [YOUR LINKEDIN URL]
-- **Location / Time zone:** [OPTIONAL]
-
-<div align="center">
-
-**Thanks for visiting! 🎬**
-
-</div>
+// Floating decorations
+["🌸", "⭐", "💜", "🎬", "☁️", "✨"].forEach((s, i) => {
+  const d = document.createElement("span");
+  d.className = "deco";
+  d.textContent = s;
+  d.setAttribute("aria-hidden", "true");
+  d.style.cssText = `left:${5 + i * 17}%;top:${15 + (i % 3) * 30}%;animation-delay:-${i}s`;
+  document.body.append(d);
+});
